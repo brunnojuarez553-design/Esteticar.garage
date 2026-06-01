@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EstetiCar Garage | Detailing Center — Estudio premium de detailing en Barquisimeto, Venezuela. Ceramic Coating Gtechniq, PPF, Pulido Rupes, Papel Ahumado 3M y más.">
+<meta name="theme-color" content="#E8001D">
+<title>EstetiCar Garage | Detailing Center</title>
+<!-- DNS prefetch & preconnect -->
+<link rel="dns-prefetch" href="https://res.cloudinary.com">
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Preload hero video: liviano en mobile, full en desktop -->
+<link rel="preload" as="video" href="" type="video/mp4" media="(max-width: 768px)">
+<link rel="preload" as="video" href="" type="video/mp4" media="(min-width: 769px)">
+<!-- Fonts con display=swap -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET & VARIABLES ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:  #0a0a0a;
+  --white:  #f5f5f5;
+  --gold:   #E8001D;
+  --muted:  rgba(245,245,245,0.45);
+  --border: rgba(232,0,29,0.15);
+  --wp:     #25D366;
+  --serif:  'Cormorant Garamond', serif;
+  --sans:   'Outfit', sans-serif;
+  --ease:   cubic-bezier(0.25,0.46,0.45,0.94);
+  --red:    #E8001D;
+  --red-dim: rgba(232,0,29,0.12);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--black); color: var(--white); overflow-x: hidden; }
+img  { display: block; max-width: 100%; }
+a    { text-decoration: none; color: inherit; }
+button { font-family: var(--sans); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+}
+.nav-logo {
+  cursor: pointer; display: flex; align-items: center;
+}
+.nav-menu { position: relative; }
+.nav-trigger {
+  background: none; border: none; color: var(--white); cursor: pointer;
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 300; padding: 0.4rem 0; transition: color 0.2s;
+}
+.nav-trigger:hover { color: var(--gold); }
+.nav-trigger-icon { display: flex; flex-direction: column; gap: 4px; width: 18px; }
+.nav-trigger-icon span { display: block; height: 1px; background: currentColor; transition: width 0.3s; }
+.nav-trigger-icon span:nth-child(2) { width: 70%; }
+.nav-trigger:hover .nav-trigger-icon span,
+.nav-menu.open .nav-trigger-icon span { width: 100%; }
+
+.dropdown {
+  position: absolute; top: calc(100% + 0.8rem); right: 0;
+  background: rgba(7,7,7,0.97); border: 1px solid var(--border);
+  min-width: 200px; opacity: 0; pointer-events: none;
+  transform: translateY(-6px); transition: opacity 0.22s, transform 0.22s;
+  backdrop-filter: blur(16px);
+}
+.nav-menu.open .dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+.dropdown a, .dropdown button {
+  display: block; width: 100%; padding: 0.85rem 1.5rem;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); font-weight: 300;
+  border: none; background: none; text-align: left;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s, padding-left 0.2s; position: relative; cursor: pointer;
+}
+.dropdown a:last-child, .dropdown button:last-child { border-bottom: none; }
+.dropdown a::before, .dropdown button::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0; background: var(--gold); transition: width 0.2s;
+}
+.dropdown a:hover, .dropdown button:hover { color: var(--white); padding-left: 1.9rem; }
+.dropdown a:hover::before, .dropdown button:hover::before { width: 2px; }
+
+/* ── HERO ── */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 3rem; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img {
+  display: none;
+}
+.hero-bg video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.6;
+  transition: opacity 1.2s ease;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(7,7,7,0.65) 0%, rgba(7,7,7,0.45) 35%,
+    rgba(7,7,7,0.55) 70%, rgba(7,7,7,0.8) 100%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+/* ── HERO CTA ── */
+.hero-cta {
+  display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+  opacity: 0; transform: translateY(16px);
+  animation: fadeUp 0.9s 1.1s forwards;
+  margin-top: 0.5rem;
+}
+.hero-cta .btn-wp-hero {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  background: var(--wp); color: #fff; border: none;
+  padding: 0.95rem 2.2rem; cursor: pointer;
+  font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase;
+  font-weight: 400; font-family: var(--sans);
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.28);
+}
+.hero-cta .btn-wp-hero:hover {
+  opacity: 0.9; transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(37,211,102,0.42);
+}
+.hero-cta .btn-wp-hero svg { flex-shrink: 0; }
+.hero-cta .btn-hero-ghost {
+  background: none; border: 1px solid rgba(244,243,240,0.2); color: var(--muted);
+  padding: 0.95rem 1.8rem; font-family: var(--sans);
+  font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 300; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.hero-cta .btn-hero-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.hero-eyebrow {
+  font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2.5rem; font-weight: 300;
+  opacity: 0; transform: translateY(12px); animation: fadeUp 0.9s 0.3s forwards;
+}
+.hero-title {
+  font-family: var(--serif); font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 300; line-height: 1.0; letter-spacing: -0.01em; margin-bottom: 2.5rem;
+  opacity: 0; transform: translateY(20px); animation: fadeUp 1s 0.5s forwards;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-divider {
+  width: 40px; height: 1px; background: var(--gold);
+  margin-bottom: 2rem; opacity: 0; animation: fadeIn 0.8s 0.8s forwards;
+}
+.scroll-cue {
+  position: absolute; bottom: 2.5rem; left: 3rem; z-index: 1;
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); opacity: 0; animation: fadeIn 1s 1.4s forwards;
+}
+.scroll-line { width: 40px; height: 1px; background: var(--muted); position: relative; overflow: hidden; }
+.scroll-line::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--gold); animation: scrollLine 2s 1.6s infinite;
+}
+
+/* ── NOSOTROS ── */
+#nosotros {
+  padding: 8rem 3rem; border-top: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+#nosotros::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(232,0,29,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.nosotros-inner {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 7rem; align-items: center;
+  max-width: 1200px;
+}
+.nosotros-left { position: relative; }
+.nosotros-img-wrap {
+  position: relative; overflow: hidden;
+}
+.nosotros-img-wrap img {
+  width: 100%; height: 520px; object-fit: cover;
+  filter: brightness(0.82) saturate(0.75);
+  transition: transform 0.8s var(--ease), filter 0.5s;
+}
+.nosotros-img-wrap:hover img { transform: scale(1.03); filter: brightness(0.9) saturate(0.9); }
+.nosotros-badge {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  width: 120px; height: 120px;
+  background: var(--black); border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.15rem;
+}
+.nosotros-badge-n {
+  font-family: var(--serif); font-size: 2.4rem; color: var(--gold); font-weight: 300; line-height: 1;
+}
+.nosotros-badge-l {
+  font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: center; line-height: 1.4;
+}
+.nosotros-right {}
+.nosotros-eyebrow {
+  font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold); font-weight: 300; margin-bottom: 1.6rem;
+}
+.nosotros-title {
+  font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300; line-height: 1.08; margin-bottom: 2rem; letter-spacing: -0.01em;
+}
+.nosotros-title em { font-style: italic; color: var(--gold); }
+.nosotros-divider {
+  width: 36px; height: 1px; background: var(--gold); margin-bottom: 2rem;
+}
+.nosotros-body {
+  font-size: 0.9rem; color: rgba(244,243,240,0.6); line-height: 1.85;
+  font-weight: 300; margin-bottom: 2.5rem;
+}
+.nosotros-body p + p { margin-top: 1rem; }
+.nosotros-values {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem;
+  margin-bottom: 2.8rem;
+}
+.nosotros-val { display: flex; flex-direction: column; gap: 0.3rem; }
+.nosotros-val-title {
+  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--white); font-weight: 400;
+}
+.nosotros-val-desc {
+  font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.55;
+}
+.nosotros-val::before {
+  content: ''; display: block; width: 20px; height: 1px; background: var(--gold); margin-bottom: 0.2rem;
+}
+
+/* ── RESPONSIVE NOSOTROS ── */
+@media (max-width: 900px) {
+  .nosotros-inner { gap: 4rem; }
+}
+@media (max-width: 768px) {
+  #nosotros { padding: 4rem 1.25rem; }
+  .nosotros-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .nosotros-img-wrap img { height: 320px; }
+  .nosotros-badge { bottom: -1rem; right: -0.5rem; width: 90px; height: 90px; }
+  .nosotros-badge-n { font-size: 1.8rem; }
+  .nosotros-values { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .hero-cta { gap: 0.8rem; }
+  .hero-cta .btn-wp-hero { width: 100%; justify-content: center; }
+  .hero-cta .btn-hero-ghost { width: 100%; text-align: center; }
+}
+#trabajos { padding: 6rem 3rem; border-top: 1px solid var(--border); }
+.works-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 3rem; }
+.works-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; }
+.works-count { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 300; }
+
+.works-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+.work-item { position: relative; overflow: hidden; height: 300px; cursor: pointer; }
+.work-item .slides { width: 100%; height: 100%; position: relative; }
+.work-item .slide {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.work-item .slide.active { opacity: 1; pointer-events: all; }
+.work-item .slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.7) saturate(0.85);
+  transition: transform 0.7s var(--ease), filter 0.4s;
+}
+.work-item:hover .slide.active img { transform: scale(1.06); filter: brightness(0.9) saturate(1); }
+.work-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+  padding: 1.2rem 1.4rem;
+  background: linear-gradient(to top, rgba(7,7,7,0.88) 0%, transparent 100%);
+  transform: translateY(6px); opacity: 0; transition: opacity 0.3s, transform 0.3s;
+}
+.work-item:hover .work-info { opacity: 1; transform: translateY(0); }
+.work-info h4 { font-family: var(--serif); font-size: 1rem; font-weight: 400; margin-bottom: 0.15rem; }
+.work-info p  { font-size: 0.7rem; color: rgba(244,243,240,0.5); font-weight: 300; }
+
+/* Dots */
+.work-dots {
+  position: absolute; bottom: 0.7rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 5px; z-index: 4;
+}
+.work-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(244,243,240,0.35); border: none; cursor: pointer; padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+.work-dot.active { background: var(--gold); transform: scale(1.3); }
+
+/* Prev/Next arrows */
+.work-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(7,7,7,0.55); border: 1px solid rgba(244,243,240,0.12);
+  color: var(--white); width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; cursor: pointer; z-index: 4;
+  opacity: 0; transition: opacity 0.2s, background 0.2s;
+  backdrop-filter: blur(4px);
+}
+.work-arrow:hover { background: rgba(232,0,29,0.5); }
+.work-arrow.prev { left: 0.5rem; }
+.work-arrow.next { right: 0.5rem; }
+.work-item:hover .work-arrow { opacity: 1; }
+
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(7,7,7,0); align-items: center; justify-content: center;
+  transition: background 0.3s;
+}
+.lightbox.active { display: flex; background: rgba(7,7,7,0.93); }
+.lightbox-inner {
+  position: relative; max-width: 90vw; max-height: 90vh;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-inner img {
+  max-width: 90vw; max-height: 88vh; object-fit: contain;
+  box-shadow: 0 8px 60px rgba(0,0,0,0.7);
+}
+.lightbox-close {
+  position: fixed; top: 1.5rem; right: 2rem;
+  background: none; border: none; color: var(--muted);
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: pointer; font-family: var(--sans); font-weight: 300;
+  transition: color 0.2s; z-index: 501;
+}
+.lightbox-close:hover { color: var(--white); }
+.lightbox-close::before { content: '✕  '; }
+.lightbox-nav {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  background: rgba(7,7,7,0.6); border: 1px solid rgba(244,243,240,0.1);
+  color: var(--white); width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; cursor: pointer; z-index: 501;
+  transition: background 0.2s; backdrop-filter: blur(8px);
+}
+.lightbox-nav:hover { background: rgba(232,0,29,0.4); }
+.lightbox-nav.prev { left: 1.5rem; }
+.lightbox-nav.next { right: 1.5rem; }
+.lightbox-counter {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted);
+  font-family: var(--sans); font-weight: 300;
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 7rem 3rem; border-top: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(232,0,29,0.06) 0%, transparent 60%);
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: 'ESTETICAR'; position: absolute; right: -1rem; top: 50%; transform: translateY(-50%);
+  font-family: var(--serif); font-size: clamp(5rem,10vw,9rem);
+  font-weight: 300; color: rgba(184,151,106,0.04); letter-spacing: 0.1em;
+  pointer-events: none; user-select: none; line-height: 1;
+}
+.cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; }
+.cta-label { font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); font-weight: 300; margin-bottom: 1.4rem; }
+.cta-title { font-family: var(--serif); font-size: clamp(2.4rem,4vw,3.6rem); font-weight: 300; line-height: 1.05; margin-bottom: 1.5rem; }
+.cta-sub { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.8; max-width: 380px; }
+.cta-right { display: flex; flex-direction: column; gap: 2rem; }
+.cta-stat { display: flex; flex-direction: column; gap: 0.3rem; }
+.cta-stat-n { font-family: var(--serif); font-size: 2.6rem; color: var(--gold); font-weight: 300; line-height: 1; }
+.cta-stat-l { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 300; }
+.cta-divider-v { width: 40px; height: 1px; background: var(--border); }
+.cta-actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+
+/* ── BOTONES COMPARTIDOS ── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--wp); color: #fff; border: none; padding: 0.9rem 2rem; cursor: pointer;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-weight: 400; transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-primary svg { flex-shrink: 0; }
+
+.btn-ghost {
+  background: none; border: none; color: var(--muted);
+  font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 300; cursor: pointer; transition: color 0.2s; padding: 0;
+}
+.btn-ghost:hover { color: var(--gold); }
+
+/* ── FORMULARIO WP ── */
+#consulta { padding: 6rem 3rem; border-top: 1px solid var(--border); }
+.form-intro { max-width: 560px; margin-bottom: 3rem; }
+.sec-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 300; margin-bottom: 1rem; }
+.form-intro h2 { font-family: var(--serif); font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 300; line-height: 1.15; margin-bottom: 1rem; }
+.form-intro p { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+.wp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 860px; border: 1px solid var(--border); }
+.fg { padding: 1.4rem 1.6rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.fg:nth-child(even) { border-right: none; }
+.fg.full { grid-column: span 2; border-right: none; }
+.fg.submit-cell {
+  grid-column: span 2; border-bottom: none; border-right: none;
+  padding: 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.fg label { display: block; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; font-weight: 300; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; background: transparent; border: none; color: var(--white);
+  padding: 0; font-size: 0.9rem; font-weight: 300; outline: none; -webkit-appearance: none;
+}
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(244,243,240,0.2); }
+.fg select option { background: #111; }
+.fg textarea { resize: none; min-height: 60px; line-height: 1.6; }
+.wp-note { font-size: 0.72rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+.wp-note strong { color: var(--wp); font-weight: 400; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 3rem; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { display: flex; align-items: center; }
+.footer-center { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; font-weight: 300; text-align: center; }
+.footer-credit { font-size: 0.62rem; color: rgba(244,243,240,0.2); letter-spacing: 0.1em; font-weight: 300; text-align: right; }
+.footer-credit a { color: rgba(244,243,240,0.35); transition: color 0.2s; }
+.footer-credit a:hover { color: var(--gold); }
+
+/* ── BOTÓN WP FLOTANTE ── */
+.wp-float-wrap {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.wp-tooltip {
+  background: rgba(7,7,7,0.92); border: 1px solid var(--border);
+  padding: 0.5rem 0.9rem; font-size: 0.72rem; letter-spacing: 0.08em;
+  color: var(--muted); white-space: nowrap; backdrop-filter: blur(8px);
+  opacity: 0; transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+}
+.wp-float-wrap:hover .wp-tooltip { opacity: 1; transform: translateX(0); }
+.wp-float {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--wp); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35); transition: transform 0.2s, box-shadow 0.2s;
+}
+.wp-float:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+.wp-float svg { width: 26px; height: 26px; }
+
+/* ── PANEL ── */
+.panel-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(7,7,7,0); transition: background 0.35s;
+}
+.panel-overlay.active { display: flex; }
+.panel-overlay.visible { background: rgba(7,7,7,0.7); }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(700px,90vw);
+  background: var(--black); border-left: 1px solid var(--border);
+  overflow-y: auto; z-index: 201; padding: 5rem 3rem 4rem;
+  transform: translateX(100%); transition: transform 0.4s var(--ease);
+}
+.panel-overlay.visible .panel { transform: translateX(0); }
+.panel::-webkit-scrollbar { width: 2px; }
+.panel::-webkit-scrollbar-thumb { background: var(--border); }
+.panel-close {
+  position: absolute; top: 1.5rem; right: 2rem; background: none; border: none;
+  color: var(--muted); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  cursor: pointer; font-weight: 300;
+  display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s;
+}
+.panel-close:hover { color: var(--white); }
+.panel-close::before { content: '←'; }
+.panel-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 300; margin-bottom: 1rem; }
+.panel-title { font-family: var(--serif); font-size: clamp(2rem,4vw,3rem); font-weight: 300; margin-bottom: 3rem; line-height: 1.1; }
+
+/* Panel — servicios */
+.svc-list { border-top: 1px solid var(--border); }
+.svc-item { padding: 2rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
+.svc-n { font-family: var(--serif); font-size: 1.8rem; color: rgba(232,0,29,0.25); font-weight: 300; line-height: 1; }
+.svc-name { font-size: 0.9rem; font-weight: 400; margin-bottom: 0.5rem; }
+.svc-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+.svc-wp-btn {
+  margin-top: 0.9rem; display: inline-flex; align-items: center;
+  background: none; border: 1px solid rgba(37,211,102,0.35); color: #25D366;
+  padding: 0.5rem 1.1rem; font-size: 0.68rem;
+  letter-spacing: 0.12em; text-transform: uppercase; font-weight: 300;
+  cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.svc-wp-btn:hover { background: #25D366; color: #fff; border-color: #25D366; }
+
+.svc-feat-list {
+  list-style: none; display: flex; flex-direction: column; gap: 0.5rem;
+  margin: 1rem 0 1rem;
+}
+.svc-feat-list li {
+  font-size: 0.82rem; color: rgba(244,243,240,0.65); font-weight: 300;
+  padding-left: 1.1rem; position: relative; line-height: 1.5;
+}
+.svc-feat-list li::before {
+  content: "\2014"; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem;
+}
+.svc-note {
+  font-size: 0.78rem; color: rgba(245,245,245,0.55); font-weight: 300; line-height: 1.6;
+  border-left: 2px solid rgba(232,0,29,0.4); padding-left: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Panel — proceso */
+.process-list { border-top: 1px solid var(--border); }
+.p-step { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--border); align-items: start; }
+.p-step:last-child { border-bottom: none; }
+.p-num { font-family: var(--serif); font-size: 0.75rem; color: var(--gold); font-weight: 300; letter-spacing: 0.1em; margin-top: 2px; }
+.p-name { font-size: 0.9rem; font-weight: 400; margin-bottom: 0.4rem; }
+.p-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+/* Panel — planes */
+.plans-list { border-top: 1px solid var(--border); }
+.plan { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+.plan:last-child { border-bottom: none; }
+.plan-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }
+.plan-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; }
+.plan-price { font-size: 1.3rem; color: var(--gold); }
+.plan-price span { font-size: 0.78rem; color: var(--muted); }
+.plan-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.6; font-weight: 300; }
+.plan-feats { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+.plan-feats li { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 0.6rem; font-weight: 300; }
+.plan-feats li::before { content: '—'; color: var(--gold); font-size: 0.7rem; }
+.plan-btn {
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  padding: 0.65rem 1.4rem; font-size: 0.68rem; letter-spacing: 0.14em;
+  text-transform: uppercase; cursor: pointer; font-weight: 300;
+  transition: border-color 0.2s, color 0.2s;
+}
+.plan-btn:hover, .plan.featured .plan-btn { border-color: var(--gold); color: var(--gold); }
+
+/* Panel — trabajos */
+.panel-works-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 0.5rem; }
+.panel-work-item { position: relative; overflow: hidden; height: 180px; }
+.panel-work-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.7) saturate(0.85);
+  transition: transform 0.6s var(--ease), filter 0.4s;
+}
+.panel-work-item:hover img { transform: scale(1.06); filter: brightness(0.9) saturate(1); }
+.panel-work-item .work-info { opacity: 0; transform: translateY(6px); transition: opacity 0.3s, transform 0.3s; }
+.panel-work-item:hover .work-info { opacity: 1; transform: translateY(0); }
+
+/* ── ANIMACIONES ── */
+@keyframes fadeUp    { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn    { to { opacity: 1; } }
+@keyframes scrollLine { 0%{left:-100%} 100%{left:100%} }
+
+.reveal {
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+  transform: translateX(-60px);
+}
+.reveal.visible { opacity: 1; transform: translate(0,0) !important; }
+
+/* ── RESPONSIVE — TABLET ── */
+@media (max-width: 900px) {
+  .cta-inner { gap: 3rem; }
+  .nosotros-inner { gap: 4rem; }
+  nav { padding: 0 2rem; }
+  #trabajos { padding: 5rem 2rem; }
+  #nosotros { padding: 6rem 2rem; }
+  .cta-section { padding: 6rem 2rem; }
+  #consulta { padding: 5rem 2rem; }
+}
+
+/* ── RESPONSIVE — MOBILE ── */
+@media (max-width: 768px) {
+  /* Nav */
+  nav { padding: 0 1.25rem; }
+  .dropdown {
+    position: fixed; top: 60px; left: 0; right: 0;
+    min-width: unset; border-left: none; border-right: none; border-top: none;
+  }
+  .dropdown a, .dropdown button { padding: 1rem 1.25rem; font-size: 0.82rem; min-height: 48px; display: flex; align-items: center; }
+
+  /* Hero */
+  .hero { padding: 0 1.25rem; justify-content: flex-end; padding-bottom: 5rem; min-height: 100svh; }
+  .scroll-cue { left: 1.25rem; bottom: 2rem; }
+  .hero-eyebrow { margin-bottom: 1.5rem; font-size: 0.6rem; }
+  .hero-title { font-size: clamp(2.6rem, 11vw, 3.8rem); margin-bottom: 1.5rem; }
+  .hero-divider { margin-bottom: 1.2rem; }
+  .hero-cta { gap: 0.8rem; flex-direction: column; align-items: stretch; }
+  .hero-cta .btn-wp-hero { width: 100%; justify-content: center; padding: 1.1rem 1.5rem; font-size: 0.8rem; }
+  .hero-cta .btn-hero-ghost { width: 100%; text-align: center; padding: 1rem; }
+
+  /* Nosotros */
+  #nosotros { padding: 4rem 1.25rem; }
+  .nosotros-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .nosotros-img-wrap img { height: 280px; }
+  .nosotros-badge { bottom: -0.8rem; right: -0.25rem; width: 88px; height: 88px; }
+  .nosotros-badge-n { font-size: 1.8rem; }
+  .nosotros-badge-l { font-size: 0.5rem; }
+  .nosotros-title { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-bottom: 1.5rem; }
+  .nosotros-body { font-size: 0.85rem; margin-bottom: 2rem; }
+  .nosotros-values { grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
+  .nosotros-val-desc { font-size: 0.75rem; }
+
+  /* Trabajos */
+  #trabajos { padding: 3.5rem 1.25rem; }
+  .works-header { margin-bottom: 1.5rem; }
+  .works-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .work-item { height: 200px; }
+  .work-info { opacity: 1; transform: translateY(0); }
+  .work-arrow { opacity: 1; width: 32px; height: 32px; }
+  .work-dot { width: 6px; height: 6px; }
+
+  /* Lightbox mobile */
+  .lightbox-nav { width: 36px; height: 36px; font-size: 0.9rem; }
+  .lightbox-nav.prev { left: 0.5rem; }
+  .lightbox-nav.next { right: 0.5rem; }
+  .lightbox-inner img { max-width: 96vw; max-height: 80vh; }
+  .lightbox-close { top: 1rem; right: 1rem; font-size: 0.65rem; }
+
+  /* CTA */
+  .cta-section { padding: 4rem 1.25rem; }
+  .cta-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .cta-section::before { display: none; }
+  .cta-sub { max-width: 100%; font-size: 0.84rem; }
+  .cta-right { flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+  .cta-divider-v { display: none; }
+  .cta-stat { flex: 1 1 auto; min-width: 80px; }
+  .cta-actions { width: 100%; margin-top: 0; }
+  .btn-primary { width: 100%; justify-content: center; padding: 1rem 1.5rem; min-height: 52px; }
+  .btn-ghost { width: 100%; text-align: center; padding: 0.75rem 0; min-height: 44px; }
+
+  /* Formulario */
+  #consulta { padding: 3.5rem 1.25rem; }
+  .wp-form { grid-template-columns: 1fr; border: none; gap: 0; }
+  .fg {
+    border: none; border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0; grid-column: span 1 !important;
+    border-right: none !important;
+  }
+  .fg.submit-cell {
+    flex-direction: column; align-items: stretch; gap: 1.2rem;
+    padding: 1.5rem 0; border-bottom: none;
+  }
+  .fg input, .fg select, .fg textarea { font-size: 1rem; }
+  .fg textarea { min-height: 80px; }
+
+  /* Footer */
+  footer { padding: 2rem 1.25rem; flex-direction: column; align-items: center; text-align: center; gap: 0.6rem; }
+  .footer-credit { text-align: center; }
+
+  /* Panel → bottom sheet en mobile */
+  .panel {
+    top: auto; left: 0; right: 0; bottom: 0;
+    width: 100%; max-height: 92svh;
+    border-left: none; border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0;
+    padding: 3.5rem 1.25rem 2rem;
+    transform: translateY(100%);
+    transition: transform 0.4s var(--ease);
+  }
+  .panel-overlay.visible .panel { transform: translateY(0); }
+  .panel-close { top: 1rem; right: 1.25rem; }
+  .panel::before {
+    content: ''; position: absolute; top: 0.7rem; left: 50%; transform: translateX(-50%);
+    width: 36px; height: 3px; background: var(--border); border-radius: 2px;
+  }
+  .panel-works-grid { grid-template-columns: 1fr 1fr; }
+  .panel-work-item { height: 140px; }
+  .panel-work-item .work-info { opacity: 1; transform: translateY(0); }
+
+  /* Botón WP flotante */
+  .wp-float-wrap { bottom: 1.25rem; right: 1.25rem; }
+  .wp-tooltip { display: none; }
+  .wp-float { width: 56px; height: 56px; }
+
+  /* Reducir animaciones en mobile (rendimiento) */
+  .reveal { transform: translateY(30px) !important; }
+
+  /* Video en mobile: resolución más baja */
+  .hero-bg video { object-position: center center; }
+}
+
+/* ── RESPONSIVE — MOBILE PEQUEÑO ── */
+@media (max-width: 420px) {
+  .works-grid { grid-template-columns: 1fr; gap: 2px; }
+  .work-item { height: 260px; }
+  .works-grid .work-item:last-child:nth-child(odd) { grid-column: span 1; }
+  .cta-right { flex-direction: column; }
+  .cta-stat { flex-direction: row; align-items: baseline; gap: 0.6rem; }
+  .cta-stat-n { font-size: 2rem; }
+  .panel-works-grid { grid-template-columns: 1fr; }
+  .panel-work-item { height: 160px; }
+  .nosotros-values { grid-template-columns: 1fr; }
+  .hero-title { font-size: clamp(2.4rem, 12vw, 3rem); }
+}
+
+/* ── PREFERENCIA: REDUCIR MOVIMIENTO ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .hero-eyebrow, .hero-title, .hero-divider, .scroll-cue, .hero-cta { opacity: 1; transform: none; animation: none; }
+  .reveal { opacity: 1; transform: none !important; }
+}
+
+/* ── TOUCH: área mínima de toque ── */
+@media (hover: none) {
+  .work-arrow { opacity: 1; }
+  .work-info { opacity: 1; transform: translateY(0); }
+  .panel-work-item .work-info { opacity: 1; transform: translateY(0); }
+  .work-dot { width: 8px; height: 8px; }
+}
+
+/* ── CLIENTES SATISFECHOS ── */
+#testimonios {
+  padding: 7rem 3rem;
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+#testimonios::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 60% at 50% 100%, rgba(232,0,29,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.testimonios-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.testimonios-eyebrow {
+  font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--gold); font-weight: 300; margin-bottom: 1.2rem;
+  display: block;
+}
+.testimonios-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300; line-height: 1.08;
+}
+.testimonios-title em { font-style: italic; color: var(--gold); }
+.testimonios-divider {
+  width: 36px; height: 1px; background: var(--gold);
+  margin: 1.4rem auto 0;
+}
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Video card */
+.testi-card {
+  position: relative;
+  overflow: hidden;
+  background: #0e0e0e;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  aspect-ratio: 9/16;
+  max-height: 560px;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+.testi-card:hover {
+  border-color: rgba(232,0,29,0.45);
+  transform: translateY(-4px);
+}
+.testi-card video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.72);
+  transition: filter 0.4s;
+}
+.testi-card:hover video { filter: brightness(0.85); }
+
+/* Play button overlay */
+.testi-play-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.testi-play-btn {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(232,0,29,0.18);
+  border: 1.5px solid rgba(232,0,29,0.55);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s, transform 0.25s, border-color 0.25s;
+}
+.testi-card:hover .testi-play-btn {
+  background: rgba(232,0,29,0.34);
+  border-color: var(--red);
+  transform: scale(1.1);
+}
+.testi-play-btn svg {
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+.testi-label {
+  font-size: 0.6rem; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(244,243,240,0.55);
+  font-weight: 300;
+  transition: color 0.3s;
+}
+.testi-card:hover .testi-label { color: var(--gold); }
+
+/* Gold corner accent */
+.testi-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 28px; height: 28px;
+  border-top: 1.5px solid var(--gold);
+  border-left: 1.5px solid var(--gold);
+  opacity: 0.45;
+  transition: opacity 0.3s, width 0.3s, height 0.3s;
+}
+.testi-card:hover::after { opacity: 0.85; width: 36px; height: 36px; }
+
+/* ── VIDEO LIGHTBOX ── */
+.video-lb {
+  display: none;
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(7,7,7,0.97);
+  align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.video-lb.active { display: flex; }
+.video-lb video {
+  max-width: min(92vw, 500px);
+  max-height: 88vh;
+  object-fit: contain;
+  box-shadow: 0 8px 80px rgba(0,0,0,0.8);
+  border: 1px solid var(--border);
+}
+.video-lb-close {
+  position: fixed; top: 1.5rem; right: 2rem;
+  background: none; border: none; color: var(--muted);
+  font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: pointer; font-family: var(--sans); font-weight: 300;
+  transition: color 0.2s; z-index: 601;
+}
+.video-lb-close:hover { color: var(--white); }
+.video-lb-close::before { content: '✕  '; }
+
+/* ── RESPONSIVE TESTIMONIOS ── */
+@media (max-width: 900px) {
+  #testimonios { padding: 5rem 2rem; }
+}
+@media (max-width: 768px) {
+  #testimonios { padding: 4rem 1.25rem 3.5rem; }
+  .testimonios-grid {
+    grid-template-columns: repeat(3, 60vw);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    max-width: 100%;
+    padding: 0 0.25rem 0.75rem;
+    scrollbar-width: none;
+  }
+  .testimonios-grid::-webkit-scrollbar { display: none; }
+  .testi-card {
+    scroll-snap-align: start;
+    max-height: 500px;
+    transform: none !important; /* disable lift on touch */
+  }
+  .testi-play-btn { width: 52px; height: 52px; }
+  .video-lb video { max-width: 96vw; max-height: 85svh; }
+  .video-lb-close { top: 1rem; right: 1rem; font-size: 0.75rem; min-height: 44px; display: flex; align-items: center; }
+}
+@media (max-width: 480px) {
+  .testimonios-grid {
+    grid-template-columns: repeat(3, 72vw);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+    max-width: 100%;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .testimonios-grid::-webkit-scrollbar { display: none; }
+  .testi-card { scroll-snap-align: start; max-height: 520px; }
+}
+
+/* ── STATS STRIP ── */
+.stats-strip {
+  background: var(--red);
+  padding: 1rem 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.stats-strip-inner {
+  display: flex; align-items: center; justify-content: center;
+  gap: 2.5rem; max-width: 1100px; margin: 0 auto; flex-wrap: wrap;
+}
+.stat-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.stat-n {
+  font-family: var(--serif); font-size: 1.4rem; color: #fff;
+  font-weight: 400; line-height: 1;
+}
+.stat-l {
+  font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.75); font-weight: 300;
+}
+.stat-divider { width: 1px; height: 30px; background: rgba(255,255,255,0.25); }
+@media (max-width: 768px) {
+  .stats-strip { padding: 1rem 1.25rem; }
+  .stats-strip-inner { gap: 1.5rem; }
+  .stat-divider { display: none; }
+  .stat-n { font-size: 1.2rem; }
+}
+
+/* ── SERVICES DETAIL GRID ── */
+.svc-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.svc-detail-card {
+  padding: 2rem 1.8rem;
+  border: 1px solid var(--border);
+  background: rgba(10,10,10,0.6);
+  transition: background 0.3s, border-color 0.3s;
+  backdrop-filter: blur(6px);
+}
+.svc-detail-card:hover {
+  background: rgba(232,0,29,0.06);
+  border-color: rgba(232,0,29,0.3);
+}
+.svc-detail-icon {
+  display: block;
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+}
+.svc-detail-name {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  color: var(--white);
+}
+.svc-detail-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+@media (max-width: 900px) {
+  .svc-detail-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .svc-detail-grid { grid-template-columns: 1fr; }
+  .services-strip { padding: 4rem 1.25rem !important; }
+}
+
+/* ── SERVICES CATEGORIES STRIP ── */
+.services-strip {
+  padding: 3.5rem 3rem 0;
+  border-top: 1px solid var(--border);
+}
+.services-strip-label {
+  font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 300; margin-bottom: 1.5rem; display: block;
+}
+.services-categories {
+  display: flex; flex-wrap: wrap; gap: 0.7rem;
+}
+.svc-cat-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid var(--border);
+  padding: 0.55rem 1.1rem;
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); font-weight: 300;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  cursor: default;
+}
+.svc-cat-tag:hover { border-color: var(--red); color: var(--white); background: rgba(232,0,29,0.06); }
+.svc-cat-tag .svc-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+@media (max-width: 768px) {
+  .services-strip { padding: 2.5rem 1.25rem 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goHome()" role="button" tabindex="0" aria-label="Inicio"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780326489/ddadasdsasad_zqx8uu.png" alt="EstetiCar Garage" style="height:56px;width:auto;"></div>
+  <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
+    <button class="nav-trigger" onclick="toggleMenu()" aria-expanded="false" aria-controls="dropdown">
+      Menú
+      <div class="nav-trigger-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+    </button>
+    <div class="dropdown" id="dropdown" role="menu">
+      <a href="javascript:void(0)" onclick="openPanel('quienes')" role="menuitem">Quiénes somos</a>
+      <a href="javascript:void(0)" onclick="openPanel('trabajos')" role="menuitem">Trabajos</a>
+      <button onclick="openPanel('servicios')" role="menuitem">Servicios</button>
+      <button onclick="openPanel('proceso')" role="menuitem">Proceso</button>
+      <button onclick="openPanel('planes')" role="menuitem">Planes</button>
+      <a href="#consulta" onclick="closeMenu()" role="menuitem">Contacto</a>
+    </div>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <video
+      id="heroVideo"
+      autoplay muted loop playsinline
+      aria-hidden="true"
+      preload="auto"
+      fetchpriority="high"
+      disablepictureinpicture
+      poster=""
+    >
+      <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780326480/insta_video_63295_rjsy8d.mov" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Detailing Center · Carrera 22 c/c 20, Barquisimeto 3001</p>
+    <h1 class="hero-title">El arte del<br>detailing<br><em>de élite.</em></h1>
+    <div class="hero-divider" aria-hidden="true"></div>
+    <div class="hero-cta">
+      <button class="btn-wp-hero" onclick="abrirWP()" aria-label="Consultar por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Solicitar diagnóstico
+      </button>
+      <button class="btn-hero-ghost" onclick="openPanel('servicios')">Ver servicios →</button>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span class="scroll-line"></span>Explorar</div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat-item">
+      <span class="stat-n">6.677</span>
+      <span class="stat-l">Seguidores</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-n">86</span>
+      <span class="stat-l">Publicaciones</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-n">5+</span>
+      <span class="stat-l">Años de exp.</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-n">GTechniq</span>
+      <span class="stat-l">Ceramic Coating Cert.</span>
+    </div>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros" style="position:relative;">
+  <div style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328106/IMG_7130_x6bmwy.jpg" alt="" role="presentation" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.32) saturate(0.6);transform:scale(1.03);">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,7,7,0.78) 0%,rgba(7,7,7,0.45) 50%,rgba(7,7,7,0.72) 100%);"></div>
+  </div>
+  <div class="nosotros-inner" style="position:relative;z-index:1;">
+    <div class="nosotros-left reveal">
+      <div class="nosotros-img-wrap">
+        <img
+          src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328114/IMG_7127_uykp5j.jpg"
+          alt="EstetiCar Garage — taller de detailing"
+          loading="lazy"
+        >
+      </div>
+      <div class="nosotros-badge">
+        <span class="nosotros-badge-n">5+</span>
+        <span class="nosotros-badge-l">años de<br>experiencia</span>
+      </div>
+    </div>
+    <div class="nosotros-right reveal" style="transition-delay:.12s">
+      <p class="nosotros-eyebrow">Quiénes somos</p>
+      <h2 class="nosotros-title">Pasión por la<br><em>perfección.</em></h2>
+      <div class="nosotros-divider" aria-hidden="true"></div>
+      <div class="nosotros-body">
+        <p>EstetiCar Garage nació de una obsesión: tratar cada vehículo como una obra de arte. Somos el mejor detailing de la región — un estudio especializado en detailing de alto rendimiento en Barquisimeto, Venezuela, donde cada proceso está diseñado para extraer el máximo potencial estético y proteger el valor de tu auto.</p>
+        <p>Contamos con técnicos totalmente especializados, formados para realizar cada tarea con un nivel de perfección y profesionalismo que marca la diferencia. Desde la descontaminación química hasta la aplicación de recubrimientos cerámicos, cada etapa es ejecutada con precisión y con los mejores materiales certificados del mercado.</p>
+        <p>Trabajamos con todas las marcas — desde el clásico que cuidás con cariño hasta el deportivo que usás cada día. Autos exclusivos, clásicos de colección o el vehículo de todos los días: todos merecen el mismo nivel de dedicación. No tomamos atajos. El resultado habla por sí solo.</p>
+      </div>
+      <div class="nosotros-values">
+        <div class="nosotros-val">
+          <span class="nosotros-val-title">Todas las marcas</span>
+          <span class="nosotros-val-desc">Trabajamos con cualquier vehículo: exclusivos, clásicos, deportivos y del día a día.</span>
+        </div>
+        <div class="nosotros-val">
+          <span class="nosotros-val-title">Precisión</span>
+          <span class="nosotros-val-desc">Cada detalle es auditado con luz de inspección antes de la entrega.</span>
+        </div>
+        <div class="nosotros-val">
+          <span class="nosotros-val-title">Transparencia</span>
+          <span class="nosotros-val-desc">Diagnóstico inicial gratuito y presupuesto detallado sin sorpresas.</span>
+        </div>
+        <div class="nosotros-val">
+          <span class="nosotros-val-title">Confianza</span>
+          <span class="nosotros-val-desc">Informe digital con fotos del proceso para cada trabajo realizado.</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="abrirWP()" aria-label="Contactar por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablá con nosotros
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS CATEGORÍAS STRIP -->
+<div class="services-strip" style="border-top:1px solid var(--border);padding:5rem 3rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;z-index:0;pointer-events:none;">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328114/IMG_7127_uykp5j.jpg" alt="" role="presentation" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.18) saturate(0.5);">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,7,7,0.88) 0%,rgba(7,7,7,0.65) 50%,rgba(7,7,7,0.85) 100%);"></div>
+  </div>
+  <div style="position:relative;z-index:1;max-width:1200px;">
+    <span class="services-strip-label">Nuestros servicios</span>
+    <h2 style="font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;margin-bottom:3rem;line-height:1.1;">Todo lo que tu auto <em style="font-style:italic;color:var(--gold);">necesita.</em></h2>
+    <div class="svc-detail-grid">
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Wash &amp; Detailing</h3>
+        <p class="svc-detail-desc">Lavado profundo interior y exterior con productos premium. Eliminación de contaminantes, desengrasado, limpieza de vidrios, plásticos y tapicería. El punto de partida para cualquier trabajo de alto nivel.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Pulido Rupes</h3>
+        <p class="svc-detail-desc">Corrección de pintura con máquinas orbitales Rupes de última generación. Eliminamos rayones, marcas de remolino y defectos de pintura, devolviendo brillo espejo al acabado original de tu vehículo.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Ceramic Coating GTechniq</h3>
+        <p class="svc-detail-desc">Recubrimiento cerámico certificado GTechniq que protege la pintura durante años. Repele agua, suciedad y rayos UV. Aplicación exclusiva por técnicos certificados con garantía de fabricante.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">PPF — Paint Protection Film</h3>
+        <p class="svc-detail-desc">Lámina de protección de pintura de alta resistencia que protege contra impactos, piedras y rayaduras. Transparente e invisible, preserva el valor y la estética de tu vehículo a largo plazo.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Grafeno</h3>
+        <p class="svc-detail-desc">Protección de última tecnología a base de grafeno. Mayor dureza superficial, resistencia al calor y durabilidad extendida respecto a los recubrimientos convencionales. El futuro del cuidado del vehículo.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Restauración de Faros</h3>
+        <p class="svc-detail-desc">Pulido y restauración de faros opacos o amarillentos. Recuperamos la transparencia original, mejoramos la visibilidad nocturna y aplicamos sellado protector para prolongar el resultado.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Limpieza de Motor</h3>
+        <p class="svc-detail-desc">Desengrasado y limpieza profunda del compartimiento motor. Eliminamos polvo, grasa acumulada y residuos, dejando el motor impecable y facilitando la detección de posibles filtraciones.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Papel Ahumado 3M</h3>
+        <p class="svc-detail-desc">Instalación profesional de láminas 3M para control solar, privacidad y protección UV. Diferentes niveles de oscurecimiento disponibles, con aplicación precisa sin burbujas ni imperfecciones.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Interiores</h3>
+        <p class="svc-detail-desc">Limpieza profunda y restauración de interiores: tapicería, cuero, plásticos, alfombras y techos. Eliminamos olores, manchas y suciedad acumulada, devolviendo al habitáculo su aspecto de showroom.</p>
+      </div>
+      <div class="svc-detail-card">
+        <span class="svc-detail-icon">—</span>
+        <h3 class="svc-detail-name">Pintura</h3>
+        <p class="svc-detail-desc">Trabajos de pintura de alta calidad en alianza con nuestro equipo especializado. Desde retoques puntuales hasta repintados completos, con acabados que cumplen estándares de fábrica.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRABAJOS -->
+<section id="trabajos">
+  <div class="works-header reveal">
+    <h2 class="works-title">Algunos de los trabajos realizados</h2>
+    <span class="works-count">6 trabajos destacados</span>
+  </div>
+  <div class="works-grid">
+
+    <!-- Toyota Corolla Cross -->
+    <div class="work-item" data-group="0">
+      <div class="slides">
+        <div class="slide active"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328221/IMG_7135_f1sxim_c9ec5e.png" alt="Toyota Corolla Cross" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328245/IMG_7137_bf8ynx_c9ec5e.png" alt="Toyota Corolla Cross" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328235/IMG_7139_xyytn7_c9ec5e.png" alt="Toyota Corolla Cross" loading="lazy" style="object-position:center;"></div>
+      </div>
+      <button class="work-arrow prev" onclick="changeSlide(event,this,-1)">‹</button>
+      <button class="work-arrow next" onclick="changeSlide(event,this,1)">›</button>
+      <div class="work-dots"><button class="work-dot active" onclick="goSlide(event,this,0)"></button><button class="work-dot" onclick="goSlide(event,this,1)"></button><button class="work-dot" onclick="goSlide(event,this,2)"></button></div>
+      <div class="work-info"><h4>Toyota Corolla Cross</h4><p>Abrillantado profundo</p></div>
+    </div>
+
+    <!-- Toyota 4Runner -->
+    <div class="work-item" data-group="1">
+      <div class="slides">
+        <div class="slide active"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328240/IMG_7136_bskdlu_c9ec5e.png" alt="Toyota 4Runner" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328226/IMG_7140_z4uakb_c9ec5e.png" alt="Toyota 4Runner" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328253/IMG_7142_wbzj3t_c9ec5e.png" alt="Toyota 4Runner" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328282/IMG_7141_gqkwwo_c9ec5e.png" alt="Toyota 4Runner" loading="lazy" style="object-position:center;"></div>
+      </div>
+      <button class="work-arrow prev" onclick="changeSlide(event,this,-1)">‹</button>
+      <button class="work-arrow next" onclick="changeSlide(event,this,1)">›</button>
+      <div class="work-dots"><button class="work-dot active" onclick="goSlide(event,this,0)"></button><button class="work-dot" onclick="goSlide(event,this,1)"></button><button class="work-dot" onclick="goSlide(event,this,2)"></button><button class="work-dot" onclick="goSlide(event,this,3)"></button></div>
+      <div class="work-info"><h4>Toyota 4Runner</h4><p>Abrillantado profundo</p></div>
+    </div>
+
+    <!-- BMW Z3 -->
+    <div class="work-item" data-group="2">
+      <div class="slides">
+        <div class="slide active"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328267/IMG_7143_p3qmi4_c9ec5e.png" alt="BMW Z3" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328273/IMG_7144_dbvrsw_c9ec5e.png" alt="BMW Z3" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328248/IMG_7145_urnfs8_c9ec5e.png" alt="BMW Z3" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328263/IMG_7147_jbexv1_c9ec5e.png" alt="BMW Z3" loading="lazy" style="object-position:center;"></div>
+        <div class="slide"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328278/IMG_7146_r3tumf_c9ec5e.png" alt="BMW Z3" loading="lazy" style="object-position:center;"></div>
+      </div>
+      <button class="work-arrow prev" onclick="changeSlide(event,this,-1)">‹</button>
+      <button class="work-arrow next" onclick="changeSlide(event,this,1)">›</button>
+      <div class="work-dots"><button class="work-dot active" onclick="goSlide(event,this,0)"></button><button class="work-dot" onclick="goSlide(event,this,1)"></button><button class="work-dot" onclick="goSlide(event,this,2)"></button><button class="work-dot" onclick="goSlide(event,this,3)"></button><button class="work-dot" onclick="goSlide(event,this,4)"></button></div>
+      <div class="work-info"><h4>BMW Z3</h4><p>Full Detailing Profesional · Descontaminado y Abrillantado</p></div>
+    </div>
+
+  </div>
+    <!-- Video 1 — card de video en grid de trabajos -->
+    <div class="work-item work-item--video" data-group="3" onclick="openVideoLb('https://res.cloudinary.com/dvvuwigmy/video/upload/v1780329426/insta_video_39154_wrhjuj.mp4')" style="cursor:pointer;">
+      <div class="slides">
+        <div class="slide active" style="pointer-events:none;">
+          <video src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780329426/insta_video_39154_wrhjuj.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.65);"></video>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(232,0,29,0.22);border:1.5px solid rgba(232,0,29,0.6);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="var(--red)" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="work-info"><h4>Trabajo en video</h4><p>Detailing profesional</p></div>
+    </div>
+
+    <!-- Video 2 — card de video en grid de trabajos -->
+    <div class="work-item work-item--video" data-group="4" onclick="openVideoLb('https://res.cloudinary.com/dvvuwigmy/video/upload/v1780329434/insta_video_68637_bhqild.mp4')" style="cursor:pointer;">
+      <div class="slides">
+        <div class="slide active" style="pointer-events:none;">
+          <video src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780329434/insta_video_68637_bhqild.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.65);"></video>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(232,0,29,0.22);border:1.5px solid rgba(232,0,29,0.6);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="var(--red)" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="work-info"><h4>Trabajo en video</h4><p>Detailing profesional</p></div>
+    </div>
+
+    <!-- Toyota Fortuner — Restauración de faros -->
+    <div class="work-item" data-group="5">
+      <div class="slides">
+        <div class="slide active"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328112/IMG_7129_bfhd88.jpg" alt="Toyota Fortuner" loading="lazy" style="object-position:center;"></div>
+      </div>
+      <div class="work-info"><h4>Toyota Fortuner</h4><p>Restauración de faros</p></div>
+    </div>
+
+
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">Cerrar</button>
+  <button class="lightbox-nav prev" onclick="lightboxNav(-1)">‹</button>
+  <div class="lightbox-inner">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <button class="lightbox-nav next" onclick="lightboxNav(1)">›</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+</section>
+
+<!-- CLIENTES SATISFECHOS -->
+<section id="testimonios" style="position:relative;">
+  <div style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <img src="" alt="" role="presentation" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.28) saturate(0.6);">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,7,7,0.80) 0%,rgba(7,7,7,0.50) 50%,rgba(7,7,7,0.75) 100%);"></div>
+  </div>
+  <div class="testimonios-header reveal" style="position:relative;z-index:1;">
+    <span class="testimonios-eyebrow">Lo que dicen nuestros clientes</span>
+    <h2 class="testimonios-title">Resultados que<br><em>hablan solos.</em></h2>
+    <div class="testimonios-divider" aria-hidden="true"></div>
+  </div>
+
+  <div class="testimonios-grid" style="position:relative;z-index:1;">
+
+    <!-- Video 1 -->
+    <div class="testi-card reveal" onclick="openVideoLb('https://res.cloudinary.com/dvvuwigmy/video/upload/v1780328131/insta_video_13511_akkpjl.mp4')" role="button" tabindex="0" aria-label="Reproducir video de cliente satisfecho 1">
+      <video src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780328131/insta_video_13511_akkpjl.mp4" muted loop playsinline preload="metadata"></video>
+      <div class="testi-play-overlay">
+        <div class="testi-play-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="var(--red)" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span class="testi-label">Ver video</span>
+      </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="testi-card reveal" style="transition-delay:.08s" onclick="openVideoLb('https://res.cloudinary.com/dvvuwigmy/video/upload/v1780328130/insta_video_43410_hoj9vl.mp4')" role="button" tabindex="0" aria-label="Reproducir video de cliente satisfecho 2">
+      <video src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780328130/insta_video_43410_hoj9vl.mp4" muted loop playsinline preload="metadata"></video>
+      <div class="testi-play-overlay">
+        <div class="testi-play-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="var(--red)" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span class="testi-label">Ver video</span>
+      </div>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="testi-card reveal" style="transition-delay:.16s" onclick="openVideoLb('https://res.cloudinary.com/dvvuwigmy/video/upload/v1780328171/insta_video_51335_w7budf.mp4')" role="button" tabindex="0" aria-label="Reproducir video de cliente satisfecho 3">
+      <video src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780328171/insta_video_51335_w7budf.mp4" muted loop playsinline preload="metadata"></video>
+      <div class="testi-play-overlay">
+        <div class="testi-play-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="var(--red)" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span class="testi-label">Ver video</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIDEO LIGHTBOX -->
+<div class="video-lb" id="videoLb" onclick="closeVideoLbOnBg(event)">
+  <button class="video-lb-close" onclick="closeVideoLb()">Cerrar</button>
+  <video id="videoLbPlayer" src="" controls playsinline></video>
+</div>
+
+<!-- CTA -->
+<section class="cta-section reveal" style="position:relative;">
+  <div style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780328106/IMG_7130_x6bmwy.jpg" alt="" role="presentation" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.22) saturate(0.55);">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,7,7,0.82) 0%,rgba(7,7,7,0.55) 50%,rgba(7,7,7,0.78) 100%);"></div>
+  </div>
+  <div class="cta-inner" style="position:relative;z-index:1;">
+    <div class="cta-left">
+      <p class="cta-label">¿Tu auto se lo merece?</p>
+      <h2 class="cta-title">El detailing que<br>cambia todo.</h2>
+      <p class="cta-sub">Somos el estudio referente en Barquisimeto para quienes no aceptan compromisos. Trabajamos con todas las marcas — exclusivos, clásicos y deportivos — con materiales certificados y resultados medibles.</p>
+    </div>
+    <div class="cta-right">
+      <div class="cta-stat"><span class="cta-stat-n">48hs</span><span class="cta-stat-l">Turno garantizado</span></div>
+      <div class="cta-divider-v" aria-hidden="true"></div>
+      <div class="cta-stat"><span class="cta-stat-n">0$</span><span class="cta-stat-l">Diagnóstico inicial</span></div>
+      <div class="cta-divider-v" aria-hidden="true"></div>
+      <div class="cta-stat"><span class="cta-stat-n">5★</span><span class="cta-stat-l">Satisfacción garantizada</span></div>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="abrirWP()" aria-label="Reservar diagnóstico por WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Reservar diagnóstico
+        </button>
+        <button class="btn-ghost" onclick="openPanel('planes')">Ver planes →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO WHATSAPP -->
+<section id="consulta" style="position:relative;">
+  <div style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780326489/bgvfds_wy5nt0.png" alt="" role="presentation" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.22) saturate(0.5);object-position:center 30%;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,7,7,0.85) 0%,rgba(7,7,7,0.6) 40%,rgba(7,7,7,0.8) 100%);"></div>
+  </div>
+  <div class="form-intro reveal" style="position:relative;z-index:1;">
+    <p class="sec-label">Contacto</p>
+    <h2>Consultanos<br>por WhatsApp</h2>
+    <p style="margin-top:0.8rem">Completá el formulario y te enviamos directo a nuestro WhatsApp. Respondemos en menos de 2 horas en días hábiles.</p>
+  </div>
+  <div class="wp-form reveal" style="transition-delay:.1s;position:relative;z-index:1;">
+    <div class="fg">
+      <label for="f-nombre">Nombre y apellido</label>
+      <input type="text" id="f-nombre" placeholder="Tu nombre completo" autocomplete="name">
+    </div>
+    <div class="fg">
+      <label for="f-auto">Vehículo</label>
+      <input type="text" id="f-auto" placeholder="Marca, modelo y año">
+    </div>
+    <div class="fg">
+      <label for="f-servicio">Servicio de interés</label>
+      <select id="f-servicio">
+        <option value="">Seleccionar...</option>
+        <option>Ceramic Coating Gtechniq</option>
+        <option>Pulido Rupes</option>
+        <option>Paint Protection Film (PPF)</option>
+        <option>Interiores (@ec.tapiceria)</option>
+        <option>Papel Ahumado 3M</option>
+        <option>Pintura (@ec.pintura)</option>
+        <option>Consulta personalizada</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label for="f-zona">Ciudad / Zona</label>
+      <input type="text" id="f-zona" placeholder="Barquisimeto u otra ciudad" autocomplete="address-level2">
+    </div>
+    <div class="fg full">
+      <label for="f-msg">Mensaje (opcional)</label>
+      <textarea id="f-msg" placeholder="Contanos el estado del vehículo, qué resultado buscás o cualquier consulta..."></textarea>
+    </div>
+    <div class="fg submit-cell">
+      <p class="wp-note">Al enviar, se abrirá <strong>WhatsApp</strong> con tu consulta pre-cargada lista para mandar.</p>
+      <button class="btn-primary" onclick="enviarWP()" aria-label="Enviar consulta por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar por WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1780326489/ddadasdsasad_zqx8uu.png" alt="EstetiCar Garage" style="height:44px;width:auto;opacity:0.7;"></div>
+  <div class="footer-center">Carrera 22 con Calle 20, Barquisimeto 3001 &nbsp;·&nbsp; +58 424-580-5779 &nbsp;·&nbsp; @esteticargarage</div>
+  <div class="footer-credit">
+    <a href="https://instagram.com/esteticargarage" target="_blank" rel="noopener noreferrer">Instagram</a>
+    &nbsp;·&nbsp;
+    <a href="https://facebook.com/EstetiCarGarage" target="_blank" rel="noopener noreferrer">Facebook</a>
+    &nbsp;·&nbsp; Diseño y desarrollo por <a href="https://australwebstudio.com" target="_blank" rel="noopener noreferrer">AustralWebStudio®</a>
+  </div>
+</footer>
+
+<!-- BOTÓN WP FLOTANTE -->
+<div class="wp-float-wrap">
+  <span class="wp-tooltip">Chateá con nosotros</span>
+  <button class="wp-float" onclick="abrirWP()" aria-label="Abrir WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<!-- PANEL OVERLAY -->
+<div class="panel-overlay" id="panelOverlay" onclick="closePanelOnBg(event)" role="dialog" aria-modal="true" aria-label="Panel de contenido">
+  <div class="panel" id="panel">
+    <button class="panel-close" onclick="closePanel()">Volver</button>
+    <div id="panelContent"></div>
+  </div>
+</div>
+
+<!-- TEMPLATES DE PANELES -->
+<template id="tpl-quienes">
+  <p class="panel-label">Quiénes somos</p>
+  <h2 class="panel-title">El garage detrás del auto.</h2>
+  <div class="svc-list">
+    <div class="svc-item" style="display:block;padding:2rem 0">
+      <p style="font-size:0.92rem;color:rgba(244,243,240,0.75);line-height:1.85;font-weight:300;margin-bottom:1.4rem">EstetiCar Garage nació con una sola premisa: tratar cada vehículo como si fuera el nuestro. Con los años seguimos siendo el mismo estudio artesanal, solo que con más tecnología, más experiencia y una clientela que no acepta segundas opciones.</p>
+      <p style="font-size:0.92rem;color:rgba(244,243,240,0.75);line-height:1.85;font-weight:300;margin-bottom:1.4rem">Nos especializamos en Ceramic Coating Gtechniq, Pulido Rupes, PPF y Papel Ahumado 3M. Para pintura e interiores contamos con nuestros equipos especializados @ec.pintura y @ec.tapiceria. Nuestros clientes no aceptan resultados mediocres, y nosotros tampoco.</p>
+      <p style="font-size:0.92rem;color:rgba(244,243,240,0.75);line-height:1.85;font-weight:300">Nuestro equipo está certificado en productos Gtechniq. Usamos equipos Rupes para pulido profesional y trabajamos exclusivamente con materiales de primera línea. Cada trabajo pasa por al menos dos manos antes de salir del garage.</p>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+      <div><div style="font-family:var(--serif);font-size:2.2rem;color:var(--gold);font-weight:300;line-height:1">+15</div><div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem;font-weight:300">Deportivos tratados</div></div>
+      <div><div style="font-family:var(--serif);font-size:2.2rem;color:var(--gold);font-weight:300;line-height:1">+500</div><div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem;font-weight:300">Cerámica certificada</div></div>
+      <div><div style="font-family:var(--serif);font-size:2.2rem;color:var(--gold);font-weight:300;line-height:1">5★</div><div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem;font-weight:300">Calificación promedio</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-trabajos">
+  <p class="panel-label">Portfolio</p>
+  <h2 class="panel-title">Trabajos realizados</h2>
+  <div class="panel-works-grid">
+    <div class="panel-work-item"><img src="" alt="Mazda 3" loading="lazy"><div class="work-info"><h4>Mazda 3</h4><p>Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="BMW 340i" loading="lazy"><div class="work-info"><h4>BMW 340i</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="BMW 128ti" loading="lazy"><div class="work-info"><h4>BMW 128ti</h4><p>Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="Peugeot 308" loading="lazy"><div class="work-info"><h4>Peugeot 308</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="Mercedes Benz C200 Coupé" loading="lazy"><div class="work-info"><h4>Mercedes C200 Coupé</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="Subaru Impreza" loading="lazy"><div class="work-info"><h4>Subaru Impreza</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="Tesla Model S" loading="lazy"><div class="work-info"><h4>Tesla Model S</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="Alfa Romeo Giulia" loading="lazy"><div class="work-info"><h4>Alfa Romeo Giulia</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="Toyota Tundra" loading="lazy"><div class="work-info"><h4>Toyota Tundra</h4><p>Limpieza profunda · Sellado cerámico</p></div></div>
+    <div class="panel-work-item"><img src="" alt="GWM Poer" loading="lazy"><div class="work-info"><h4>GWM Poer</h4><p>Sellado cerámico · PPF pantallas y manillas</p></div></div>
+  </div>
+</template>
+
+<template id="tpl-servicios">
+  <p class="panel-label">Servicios</p>
+  <h2 class="panel-title">Lo que ofrecemos</h2>
+  <div class="svc-list">
+
+    <div class="svc-item">
+      <div class="svc-n">01</div>
+      <div>
+        <div class="svc-name">Ceramic Coating Gtechniq</div>
+        <div class="svc-desc">
+          La protección más avanzada disponible para la pintura de tu vehículo. Aplicamos Ceramic Coating Gtechniq, una de las marcas más reconocidas a nivel mundial, que forma una capa cristalina sobre la pintura protegiendo contra rayos UV, contaminantes ambientales, lluvia ácida, insectos y microrayones del lavado diario.
+          <br><br>
+          <strong style="color:var(--white);font-weight:400">¿Qué incluye?</strong>
+        </div>
+        <ul class="svc-feat-list">
+          <li>Descontaminación química previa obligatoria</li>
+          <li>Corrección de pintura de 1 etapa incluida</li>
+          <li>Aplicación en cabina controlada libre de polvo</li>
+          <li>Productos certificados Gtechniq</li>
+          <li>Curado profesional 24–48 hs en taller</li>
+          <li>Garantía escrita de 2 a 5 años según producto</li>
+          <li>Informe digital con fotos del proceso</li>
+        </ul>
+        <div class="svc-note">Ideal para: autos nuevos, recién pintados o que quieran protección de largo plazo sin mantenimiento constante.</div>
+        <button class="svc-wp-btn" onclick="consultarServicioWP('Ceramic Coating Gtechniq')">Consultar por WhatsApp →</button>
+      </div>
+    </div>
+
+    <div class="svc-item">
+      <div class="svc-n">02</div>
+      <div>
+        <div class="svc-name">Pulido Rupes</div>
+        <div class="svc-desc">
+          El proceso más exigente del detailing. Utilizamos exclusivamente máquinas Rupes para eliminar mecánicamente swirls, microrayones, oxidación superficial, marcas de agua y hologramas que degradan el brillo original de la pintura. Trabajamos panel a panel con compuestos específicos para cada tipo de pintura.
+          <br><br>
+          <strong style="color:var(--white);font-weight:400">Niveles disponibles:</strong>
+        </div>
+        <ul class="svc-feat-list">
+          <li><strong style="color:var(--gold)">1 etapa —</strong> Pulido y sellado. Mejora hasta 60% del estado de la pintura.</li>
+          <li><strong style="color:var(--gold)">2 etapas —</strong> Compuesto + polish. Recupera entre 80–90% de defectos.</li>
+          <li><strong style="color:var(--gold)">3 etapas —</strong> Corrección total. Para pinturas muy dañadas o vehículos de colección.</li>
+        </ul>
+        <div class="svc-note">Cada trabajo incluye medición de espesor de pintura antes y después. No corregimos lo que no necesita corrección.</div>
+        <button class="svc-wp-btn" onclick="consultarServicioWP('Pulido Rupes')">Consultar por WhatsApp →</button>
+      </div>
+    </div>
+
+    <div class="svc-item">
+      <div class="svc-n">03</div>
+      <div>
+        <div class="svc-name">Paint Protection Film (PPF)</div>
+        <div class="svc-desc">
+          La única protección física que existe para la pintura. El PPF es un film de poliuretano termoplástico autocicatrizante que absorbe impactos de piedras, arañazos y abrasiones sin dañar la pintura. Trabajamos con los mejores materiales del mercado para garantizar durabilidad y calidad en cada aplicación.
+          <br><br>
+          <strong style="color:var(--white);font-weight:400">Coberturas disponibles:</strong>
+        </div>
+        <ul class="svc-feat-list">
+          <li><strong style="color:var(--gold)">Frontal parcial —</strong> Capó, espejos, paragolpes y bordes de puertas.</li>
+          <li><strong style="color:var(--gold)">Frontal completo —</strong> Todo el tren delantero expuesto a impactos.</li>
+          <li><strong style="color:var(--gold)">Full body —</strong> Cobertura total del vehículo, máxima protección.</li>
+          <li>Corte computarizado a medida para cada modelo</li>
+          <li>Finish mate o brillante disponible</li>
+          <li>Garantía del fabricante 10 años contra amarillamiento</li>
+        </ul>
+        <div class="svc-note">El PPF se puede combinar con Ceramic Coating Gtechniq para potenciar el resultado. Lo recomendamos especialmente en autos de uso diario.</div>
+        <button class="svc-wp-btn" onclick="consultarServicioWP('Paint Protection Film (PPF)')">Consultar por WhatsApp →</button>
+      </div>
+    </div>
+
+    <div class="svc-item">
+      <div class="svc-n">04</div>
+      <div>
+        <div class="svc-name">Interiores — @ec.tapiceria</div>
+        <div class="svc-desc">
+          El interior de un vehículo merece el mismo cuidado que su exterior. A través de <strong style="color:var(--gold)">@ec.tapiceria</strong> realizamos limpieza profunda y restauración de todos los materiales: cuero liso, cuero nappa, Alcántara, plásticos, carbono, madera y tejidos técnicos. Usamos productos específicos para cada superficie, sin atajos.
+          <br><br>
+          <strong style="color:var(--white);font-weight:400">¿Qué incluye?</strong>
+        </div>
+        <ul class="svc-feat-list">
+          <li>Extracción de alfombras y limpieza en profundidad</li>
+          <li>Limpieza y acondicionamiento de cuero y Alcántara</li>
+          <li>Restauración de plásticos descoloridos o rayados</li>
+          <li>Limpieza de techos y paneles de techo solar</li>
+          <li>Tratamiento de cinturones y plásticos de seguridad</li>
+          <li>Ozonización para eliminación total de olores</li>
+          <li>Protección UV en superficies vulnerables</li>
+        </ul>
+        <div class="svc-note">Nuestro equipo @ec.tapiceria trabaja con productos de primera línea. No usamos productos genéricos en ningún caso.</div>
+        <button class="svc-wp-btn" onclick="consultarServicioWP('Interiores (@ec.tapiceria)')">Consultar por WhatsApp →</button>
+      </div>
+    </div>
+
+    <div class="svc-item">
+      <div class="svc-n">05</div>
+      <div>
+        <div class="svc-name">Papel Ahumado 3M</div>
+        <div class="svc-desc">
+          Trabajamos exclusivamente con Papel Ahumado 3M, la marca de mayor prestigio y calidad en el mercado. La instalación profesional de papel ahumado protege el interior del vehículo del calor y los rayos UV, mejora la privacidad y le da un acabado estético superior a tu auto.
+          <br><br>
+          <strong style="color:var(--white);font-weight:400">¿Qué incluye?</strong>
+        </div>
+        <ul class="svc-feat-list">
+          <li>Film 3M certificado con garantía del fabricante</li>
+          <li>Corte computarizado a medida para cada modelo</li>
+          <li>Opciones: ahumado legal, semiopaco u oscuro total</li>
+          <li>Protección UV y reducción de temperatura interior</li>
+          <li>Instalación libre de burbujas y sin imperfecciones</li>
+          <li>Garantía por desprendimiento o defectos de instalación</li>
+        </ul>
+        <div class="svc-note">El papel ahumado 3M es compatible con todos los vehículos y se puede combinar con PPF o Ceramic Coating para una protección completa.</div>
+        <button class="svc-wp-btn" onclick="consultarServicioWP('Papel Ahumado 3M')">Consultar por WhatsApp →</button>
+      </div>
+    </div>
+
+    <div class="svc-item">
+      <div class="svc-n">06</div>
+      <div>
+        <div class="svc-name">Pintura — @ec.pintura</div>
+        <div class="svc-desc">
+          A través de <strong style="color:var(--gold)">@ec.pintura</strong> ofrecemos servicios integrales de pintura automotriz con los más altos estándares de calidad. Desde retoques puntuales hasta trabajos completos de pintura, nuestro equipo especializado garantiza acabados perfectos en cada trabajo.
+          <br><br>
+          <strong style="color:var(--white);font-weight:400">Nuestros servicios de pintura:</strong>
+        </div>
+        <ul class="svc-feat-list">
+          <li>Pintura total o parcial del vehículo</li>
+          <li>Corrección de abolladuras con preparación de superficie</li>
+          <li>Pintura de piezas plásticas y paragolpes</li>
+          <li>Cambio de color completo del vehículo</li>
+          <li>Acabados mate, brillante o satinado</li>
+        </ul>
+        <div class="svc-note">Seguinos en @ec.pintura para ver nuestros trabajos y consultá por WhatsApp para coordinar tu presupuesto.</div>
+        <button class="svc-wp-btn" onclick="consultarServicioWP('Pintura (@ec.pintura)')">Consultar por WhatsApp →</button>
+      </div>
+    </div>
+
+  </div>
+</template>
+
+<template id="tpl-proceso">
+  <p class="panel-label">Proceso</p>
+  <h2 class="panel-title">Cómo trabajamos</h2>
+  <div class="process-list">
+    <div class="p-step"><div class="p-num">01</div><div><div class="p-name">Inspección</div><div class="p-desc">Evaluación completa con light pad y medidor de espesor de pintura. Diagnóstico detallado en 20 minutos.</div></div></div>
+    <div class="p-step"><div class="p-num">02</div><div><div class="p-name">Descontaminación</div><div class="p-desc">Lavado de dos baldes, clay bar y remoción química de partículas de hierro y breas adheridas.</div></div></div>
+    <div class="p-step"><div class="p-num">03</div><div><div class="p-name">Corrección</div><div class="p-desc">Pulido panel a panel con máquinas de doble órbita y compounds seleccionados según el estado de la pintura.</div></div></div>
+    <div class="p-step"><div class="p-num">04</div><div><div class="p-name">Protección</div><div class="p-desc">Aplicación de cerámica certificada, PPF a medida o cera de carnaúba premium según el plan elegido.</div></div></div>
+    <div class="p-step"><div class="p-num">05</div><div><div class="p-name">Entrega</div><div class="p-desc">Inspección final con el cliente y entrega de informe digital completo con fotos del antes y después.</div></div></div>
+  </div>
+</template>
+
+<template id="tpl-planes">
+  <p class="panel-label">Planes</p>
+  <h2 class="panel-title">Precios</h2>
+  <div class="plans-list">
+    <div class="plan">
+      <div class="plan-header"><div class="plan-name">Essentials</div><div class="plan-price">Consultar<span> / servicio</span></div></div>
+      <div class="plan-desc">Para quienes buscan un mantenimiento profesional de alta calidad.</div>
+      <ul class="plan-feats"><li>Lavado de dos baldes</li><li>Descontaminación química</li><li>Corrección de 1 etapa</li><li>Cera carnaúba premium</li><li>Limpieza interior</li></ul>
+      <button class="plan-btn" onclick="consultarPlanWP('Essentials ($180.000)')">Solicitar turno →</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-header"><div class="plan-name">Signature</div><div class="plan-price">Consultar<span> / servicio</span></div></div>
+      <div class="plan-desc">El estándar de nuestros clientes premium con corrección completa y cerámica certificada.</div>
+      <ul class="plan-feats"><li>Corrección de 2 etapas</li><li>Cerámica SiO2 certificada</li><li>Garantía 2 años</li><li>Interior profundo + ozono</li><li>Rines sellados</li><li>Informe digital</li></ul>
+      <button class="plan-btn" onclick="consultarPlanWP('Signature ($420.000)')">Solicitar turno →</button>
+    </div>
+    <div class="plan">
+      <div class="plan-header"><div class="plan-name">Elite</div><div class="plan-price">Consultar</div></div>
+      <div class="plan-desc">Protección máxima para vehículos de colección, nuevos o de alta gama.</div>
+      <ul class="plan-feats"><li>Corrección de 3 etapas</li><li>Cerámica 9H + PPF a medida</li><li>Garantía 5 años</li><li>Restauración interior completa</li><li>Servicio a domicilio</li><li>Mantenimiento semestral</li></ul>
+      <button class="plan-btn" onclick="consultarPlanWP('Elite (presupuesto personalizado)')">Hablar con un experto →</button>
+    </div>
+  </div>
+</template>
+
+<script>
+const WP_NUMBER = '584245805779'; // ← cambiá este número
+
+/* ── MENÚ ── */
+const navMenu = document.getElementById('navMenu');
+const navTrigger = navMenu.querySelector('.nav-trigger');
+
+function toggleMenu() {
+  const isOpen = navMenu.classList.toggle('open');
+  navTrigger.setAttribute('aria-expanded', isOpen);
+}
+function closeMenu() {
+  navMenu.classList.remove('open');
+  navTrigger.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => { if (!e.target.closest('#navMenu')) closeMenu(); });
+function goHome() { closePanel(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ── PANEL ── */
+const panelOverlay = document.getElementById('panelOverlay');
+const panelContent = document.getElementById('panelContent');
+
+function openPanel(id) {
+  closeMenu();
+  const tpl = document.getElementById('tpl-' + id);
+  if (!tpl) return;
+  panelContent.innerHTML = '';
+  panelContent.appendChild(tpl.content.cloneNode(true));
+  panelOverlay.style.display = 'flex';
+  requestAnimationFrame(() => {
+    panelOverlay.classList.add('active');
+    requestAnimationFrame(() => panelOverlay.classList.add('visible'));
+  });
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel() {
+  panelOverlay.classList.remove('visible');
+  setTimeout(() => {
+    panelOverlay.classList.remove('active');
+    panelOverlay.style.display = 'none';
+    panelContent.innerHTML = '';
+  }, 400);
+  document.body.style.overflow = '';
+}
+
+function closePanelOnBg(e) { if (e.target === panelOverlay) closePanel(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+/* ── WHATSAPP ── */
+function wpOpen(texto) {
+  window.open(`https://wa.me/${WP_NUMBER}?text=${encodeURIComponent(texto)}`, '_blank');
+}
+function consultarServicioWP(servicio) {
+  wpOpen(`Hola EstetiCar Garage 👋 Vi la info en su web y me interesa el servicio de *${servicio}*. ¿Me pueden dar más detalles y un presupuesto para mi vehículo?`);
+}
+function consultarPlanWP(plan) {
+  wpOpen(`Hola EstetiCar Garage 👋 Me interesa el plan *${plan}*. ¿Pueden asesorarme y coordinar un turno?`);
+}
+function abrirWP() {
+  wpOpen('Hola EstetiCar Garage, me gustaría hacer una consulta.');
+}
+function enviarWP() {
+  const nombre   = document.getElementById('f-nombre').value.trim();
+  const auto     = document.getElementById('f-auto').value.trim();
+  const servicio = document.getElementById('f-servicio').value;
+  const zona     = document.getElementById('f-zona').value.trim();
+  const msg      = document.getElementById('f-msg').value.trim();
+
+  const required = ['f-nombre','f-auto','f-servicio'];
+  const missing  = required.filter(id => !document.getElementById(id).value.trim());
+
+  if (missing.length) {
+    missing.forEach(id => {
+      const el = document.getElementById(id);
+      el.style.borderBottom = '1px solid var(--gold)';
+      el.addEventListener('input', () => el.style.borderBottom = '', { once: true });
+    });
+    return;
+  }
+
+  let texto = `Hola EstetiCar Garage, te escribo desde la web.\n\n*Nombre:* ${nombre}\n*Vehículo:* ${auto}\n*Servicio:* ${servicio}`;
+  if (zona) texto += `\n*Zona:* ${zona}`;
+  if (msg)  texto += `\n\n*Mensaje:* ${msg}`;
+  wpOpen(texto);
+}
+
+/* ── SWIPE TO CLOSE (bottom sheet en mobile) ── */
+(function() {
+  const panel = document.getElementById('panel');
+  let startY = 0, isDragging = false;
+
+  panel.addEventListener('touchstart', e => {
+    if (panel.scrollTop > 0) return;
+    startY = e.touches[0].clientY;
+    isDragging = true;
+  }, { passive: true });
+
+  panel.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy > 0) {
+      panel.style.transform = `translateY(${dy}px)`;
+      panel.style.transition = 'none';
+    }
+  }, { passive: true });
+
+  panel.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dy = e.changedTouches[0].clientY - startY;
+    panel.style.transition = '';
+    if (dy > 100) {
+      closePanel();
+    } else {
+      panel.style.transform = '';
+    }
+  });
+})();
+
+/* ── SCROLL REVEAL ── */
+const isMobile = () => window.innerWidth <= 768;
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const delay = parseFloat(e.target.style.transitionDelay || '0') * 1000;
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+// Grid: animación por columna en desktop, vertical simple en mobile
+document.querySelectorAll('.works-grid .work-item').forEach((el, i) => {
+  el.classList.add('reveal');
+  if (isMobile()) {
+    el.style.transform = 'translateY(30px)';
+    el.style.transitionDelay = (i * 0.04) + 's';
+  } else {
+    const col = i % 3;
+    el.style.transform = col === 0 ? 'translateX(-70px)' : col === 1 ? 'translateY(45px)' : 'translateX(70px)';
+    el.style.transitionDelay = (col * 0.06 + Math.floor(i / 3) * 0.04) + 's';
+  }
+  observer.observe(el);
+});
+
+// Resto de secciones
+document.querySelectorAll('.reveal:not(.works-grid .work-item)').forEach((el, i) => {
+  el.style.transform = isMobile() ? 'translateY(30px)' : (i % 2 === 0 ? 'translateX(-50px)' : 'translateX(50px)');
+  observer.observe(el);
+});
+
+/* ── GALLERY CARDS ── */
+function getActiveIndex(card) {
+  const slides = card.querySelectorAll('.slide');
+  return [...slides].findIndex(s => s.classList.contains('active'));
+}
+function setSlide(card, idx) {
+  const slides = card.querySelectorAll('.slide');
+  const dots   = card.querySelectorAll('.work-dot');
+  const total  = slides.length;
+  idx = (idx + total) % total;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i)   => d.classList.toggle('active', i === idx));
+}
+function changeSlide(e, btn, dir) {
+  e.stopPropagation();
+  const card = btn.closest('.work-item');
+  setSlide(card, getActiveIndex(card) + dir);
+}
+function goSlide(e, dot, idx) {
+  e.stopPropagation();
+  setSlide(dot.closest('.work-item'), idx);
+}
+
+/* ── LIGHTBOX ── */
+let lbImages = [], lbIndex = 0;
+const lb        = document.getElementById('lightbox');
+const lbImg     = document.getElementById('lightbox-img');
+const lbCounter = document.getElementById('lightbox-counter');
+
+function openLightbox(card) {
+  lbImages = [...card.querySelectorAll('.slide img')].map(i => i.src);
+  lbIndex  = getActiveIndex(card);
+  lbImg.src = lbImages[lbIndex];
+  lbCounter.textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+function closeLightboxOnBg(e) { if (e.target === lb) closeLightbox(); }
+function lightboxNav(dir) {
+  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+  lbImg.src = lbImages[lbIndex];
+  lbCounter.textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+}
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('active')) return;
+  if (e.key === 'ArrowLeft')  lightboxNav(-1);
+  if (e.key === 'ArrowRight') lightboxNav(1);
+  if (e.key === 'Escape')     closeLightbox();
+});
+
+// Click on card image area opens lightbox
+document.querySelectorAll('.work-item').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('.work-arrow') || e.target.closest('.work-dot') || e.target.closest('.work-info')) return;
+    openLightbox(card);
+  });
+});
+
+/* ── VIDEO LIGHTBOX ── */
+const videoLb       = document.getElementById('videoLb');
+const videoLbPlayer = document.getElementById('videoLbPlayer');
+
+function openVideoLb(src) {
+  videoLbPlayer.src = src;
+  videoLb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  videoLbPlayer.play();
+}
+function closeVideoLb() {
+  videoLbPlayer.pause();
+  videoLbPlayer.src = '';
+  videoLb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+function closeVideoLbOnBg(e) { if (e.target === videoLb) closeVideoLb(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideoLb(); });
+
+/* Hover preview on testi-cards */
+document.querySelectorAll('.testi-card').forEach(card => {
+  const vid = card.querySelector('video');
+  card.addEventListener('mouseenter', () => { if (vid) vid.play(); });
+  card.addEventListener('mouseleave', () => { if (vid) { vid.pause(); vid.currentTime = 0; } });
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') card.click(); });
+});
+
+/* Hover play for work-item videos */
+document.querySelectorAll('.work-item--video').forEach(card => {
+  const vid = card.querySelector('video');
+  card.addEventListener('mouseenter', () => { if (vid) vid.play(); });
+  card.addEventListener('mouseleave', () => { if (vid) { vid.pause(); vid.currentTime = 0; } });
+});
+
+/* ── HERO VIDEO: reproducción instantánea ── */
+(function() {
+  const vid = document.getElementById('heroVideo');
+  if (!vid) return;
+
+  function tryPlay() {
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        document.addEventListener('touchstart', () => vid.play(), { once: true });
+        document.addEventListener('click',      () => vid.play(), { once: true });
+      });
+    }
+  }
+
+  if (vid.readyState >= 3) {
+    tryPlay();
+  } else {
+    vid.addEventListener('canplay', tryPlay, { once: true });
+    tryPlay();
+    setTimeout(tryPlay, 400);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      entry.isIntersecting ? vid.play() : vid.pause();
+    }, { threshold: 0.1 }).observe(vid);
+  }
+})();
+</script>
+</body>
+</html>
